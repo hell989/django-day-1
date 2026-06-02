@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django App</title>
+</head>
+<style>
+ .container,td,th {
+        border: 1px solid black;
+        text-align: center;
+        border-collapse: collapse;
+    }
+</style>
+
+<body>
+    
+    <table class="container">
+        <tr>
+            <th>S.No</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>can vote</th>
+        </tr>
+         {% for person in people %}
+        <tr>
+           
+            <td>{{ forloop.counter }}</td>
+            <td>{{ person.name }}</td>
+            <td>{{ person.age }}</td>
+           <td {%if person.age < 18 %} style="background-color: red;" {% endif %}>
+            {% if person.age >= 18 %}
+            yes
+            {% else %}
+                no
+            {% endif %}
+           </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p {% if "cucumber" in vegetables %} style="background-color: green;" {% else %} style="background-color: red;" {% endif %}>
+        {%if "cucumber" in vegetables%}
+            Cucumber is in the list of vegetables.
+        {% else %}
+            Cucumber is not in the list of vegetables.
+        {% endif %}
+    </p>
+
+</body>
+
+</html>
