@@ -8,15 +8,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Django App</title>
 </head>
-<style>
- .container,td,th {
-        border: 1px solid black;
-        text-align: center;
-        border-collapse: collapse;
-    }
-</style>
 
 <body>
+    {% extends 'multiple.html' %}
+    {% block start %}
+    <h1>Welcome to Django</h1>
     
     <table class="container">
         <tr>
@@ -31,7 +27,7 @@
             <td>{{ forloop.counter }}</td>
             <td>{{ person.name }}</td>
             <td>{{ person.age }}</td>
-           <td {%if person.age < 18 %} style="background-color: red;" {% endif %}>
+           <td {%if person.age < 18 %} style="background-color: red; "{%else%} style="background-color: green;" {% endif %}>
             {% if person.age >= 18 %}
             yes
             {% else %}
@@ -41,14 +37,11 @@
         </tr>
         {% endfor %}
     </table>
-    <p {% if "cucumber" in vegetables %} style="background-color: green;" {% else %} style="background-color: red;" {% endif %}>
-        {%if "cucumber" in vegetables%}
-            Cucumber is in the list of vegetables.
-        {% else %}
-            Cucumber is not in the list of vegetables.
-        {% endif %}
-    </p>
-
+  
+<a href="{% url 'about' %}">About Us</a>
+<a href="{% url 'contact' %}">Contact Us</a>
+{% endblock %}
 </body>
+
 
 </html>
